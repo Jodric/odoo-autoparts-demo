@@ -2,6 +2,9 @@
 ; Copier en config/odoo.conf (jamais commité), remplacer CHANGE_ME, chmod 644
 addons_path = /mnt/extra-addons
 data_dir = /var/lib/odoo
+; Écoute dans le conteneur (Odoo 20 écoute sur 127.0.0.1 par défaut).
+; Côté serveur, Docker ne publie que 127.0.0.1:8069.
+http_interface = 0.0.0.0
 admin_passwd = CHANGE_ME
 proxy_mode = True
 dbfilter = ^apl_demo$
