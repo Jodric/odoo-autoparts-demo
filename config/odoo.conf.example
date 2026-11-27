@@ -1,0 +1,10 @@
+[options]
+; Copier en config/odoo.conf (jamais commité), remplacer CHANGE_ME, chmod 644
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+admin_passwd = CHANGE_ME
+proxy_mode = True
+dbfilter = ^apl_demo$
+list_db = True
+; Pas de db_host/db_user/db_password ici : le mot de passe vient de .env (variable PASSWORD).
+; workers = 0 (défaut) : le websocket est servi sur 8069, ce qui correspond aux directives Nginx.

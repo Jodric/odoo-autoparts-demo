@@ -7,3 +7,8 @@ __pycache__/
 
 # Anciennes versions / fichiers de travail
 *.old
+
+# Secrets du serveur
+.env
+config/odoo.conf
+backups/

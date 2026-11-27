@@ -1,0 +1,40 @@
+# Production : derrière le Nginx de Plesk, Odoo n'écoute que sur 127.0.0.1
+# Lancer : docker compose -f docker-compose.prod.yml up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manquant dans .env}
+    volumes:
+      - odoo-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:20.0
+    restart: unless-stopped
+    mem_limit: 2g
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8069:8069"          # JAMAIS "8069:8069" en production
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manquant dans .env}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons:ro
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+
+volumes:
+  odoo-db:
+  odoo-data:

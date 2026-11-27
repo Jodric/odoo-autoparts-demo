@@ -15,7 +15,7 @@ services:
     depends_on:
       - db
     ports:
-      - "8069:8069"
+      - "127.0.0.1:8069:8069"   # accessible seulement depuis ce PC
     environment:
       HOST: db                # nom du service PostgreSQL (comme DB_HOST=db en Laravel)
       USER: odoo
