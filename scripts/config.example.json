@@ -1,0 +1,6 @@
+{
+  "ODOO_URL": "http://localhost:8069",
+  "ODOO_DB": "apl_demo",
+  "ODOO_API_KEY": "colle-ici-ta-cle-api-odoo",
+  "ANTHROPIC_API_KEY": ""
+}

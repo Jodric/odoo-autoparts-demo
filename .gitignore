@@ -1,0 +1,9 @@
+# Secrets : ne JAMAIS publier les clés API
+scripts/config.json
+
+# Fichiers Python générés
+__pycache__/
+*.pyc
+
+# Anciennes versions / fichiers de travail
+*.old

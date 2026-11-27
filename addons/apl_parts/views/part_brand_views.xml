@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue LISTE des marques -->
+    <record id="apl_part_brand_view_list" model="ir.ui.view">
+        <field name="name">apl.part.brand.list</field>
+        <field name="model">apl.part.brand</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="product_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue FORMULAIRE d'une marque -->
+    <record id="apl_part_brand_view_form" model="ir.ui.view">
+        <field name="name">apl.part.brand.form</field>
+        <field name="model">apl.part.brand</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="product_count"/>
+                    </group>
+                    <field name="product_ids"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION : ce qui s'ouvre quand on clique sur le menu -->
+    <record id="apl_part_brand_action" model="ir.actions.act_window">
+        <field name="name">Marques</field>
+        <field name="res_model">apl.part.brand</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- MENU : Inventaire > Configuration > Marques -->
+    <menuitem id="apl_part_brand_menu"
+              name="Marques"
+              parent="stock.menu_stock_config_settings"
+              action="apl_part_brand_action"
+              sequence="50"/>
+</odoo>

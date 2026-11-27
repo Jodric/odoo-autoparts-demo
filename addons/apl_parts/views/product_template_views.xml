@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HÉRITAGE DE VUE : on modifie le formulaire article d'Odoo sans toucher à son fichier -->
+    <record id="product_template_form_view_apl" model="ir.ui.view">
+        <field name="name">product.template.form.apl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- on place nos champs juste APRÈS la catégorie -->
+            <field name="categ_id" position="after">
+                <field name="brand_id"/>
+                <field name="oem_ref"/>
+                <field name="vehicle_compat"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- HÉRITAGE DE LA RECHERCHE : chercher et grouper les articles par marque -->
+    <record id="product_template_search_view_apl" model="ir.ui.view">
+        <field name="name">product.template.search.apl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="brand_id"/>
+                <field name="oem_ref"/>
+                <filter name="groupby_brand" string="Marque" context="{'group_by': 'brand_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
